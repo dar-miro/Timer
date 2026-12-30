@@ -1,0 +1,11 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timer</title><link rel="stylesheet" href="style.css"></head><body>
+<header data-tauri-drag-region><span><button data-v="settings" title="Налаштування"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M15.5 4v6M8.5 14v6"/></svg></button><button data-v="stats" title="Статистика"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-6m7 6V9m7 11V4"/></svg></button></span><span>
+<button id="pin" title="Поверх усіх вікон">📌</button><button id="min" title="Згорнути">–</button><button id="full" title="На весь екран (вихід: Esc)">⛶</button><button id="close" title="Закрити">×</button></span></header>
+<main data-tauri-drag-region>
+<div id="ring" data-tauri-drag-region><div id="face" data-tauri-drag-region><small id="phase"></small><div id="time"></div></div></div>
+<div id="ctl"><button id="play" title="Плей/пауза"></button><button id="skip" title="Перемотка">⏭</button></div>
+<input id="task" placeholder="Задача / проєкт">
+<div id="tiles"><div class="tile dark"><small>Записано сьогодні</small><b id="today"></b></div><div class="tile"><small>Сесії в циклі</small><b id="cyc"></b><div id="dots"></div></div></div>
+</main>
+<section id="panel" hidden><nav><button id="back">← Таймер</button><button data-v="stats">Статистика</button><button data-v="settings">Налаштування</button></nav><div id="view"></div></section>
+<script src="app.js"></script></body></html>
