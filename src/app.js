@@ -47,7 +47,7 @@ function advance(dt) {
 function begin() { if (!st.date) { const d = new Date(); st.date = ymd(d); st.time = hms(d); } }
 function toggle() {
   st.running = !st.running;
-  if (st.running) { begin(); audio ||= new AudioContext(); if (!st.ms) st.plan = cfg[st.phase] * 60000; }
+  if (st.running) { begin(); audio ||= new AudioContext(); audio.resume(); if (!st.ms) st.plan = cfg[st.phase] * 60000; }
   draw(); put('state', st);
 }
 async function skip() {
@@ -107,7 +107,7 @@ function settings() {
   $('#view').innerHTML = '<div class="bento">' + SLIDERS.map(([k,n,a,b]) => `<div class="card tileset"><small>${n}</small>` + (k === 'every'
     ? `<select data-k="${k}">${Array.from({ length:b }, (_,i) => `<option ${cfg[k] === i+1 ? 'selected' : ''}>${i+1}</option>`).join('')}</select>`
     : `<input type="number" data-k="${k}" min="${a}" max="${b}" value="${cfg[k]}"><input type="range" data-k="${k}" min="${a}" max="${b}" value="${cfg[k]}">`) + '</div>').join('') + '<div class="card wide">' +
-  Object.entries({autoNext:'Одразу запускати наступну фазу',sound:'Звуковий сигнал',repeat:'Повторювати сигнал кожні 30 с',notify:'Сповіщення Windows',fade:'Напівпрозорість під час відліку',auto:'Запускати разом із Windows'}).map(([k,n]) => `<label class="line">${n}<input type="checkbox" role="switch" data-c="${k}" ${cfg[k]?'checked':''}></label>`).join('') + '<p><small>Нові тривалості діють з наступної фази.</small></p></div></div>';
+  Object.entries({autoNext:'Одразу запускати наступну фазу',sound:'Звуковий сигнал',repeat:'Повторювати сигнал кожні 30 с',notify:'Системні сповіщення',fade:'Напівпрозорість під час відліку',auto:'Запускати під час входу в систему'}).map(([k,n]) => `<label class="line">${n}<input type="checkbox" role="switch" data-c="${k}" ${cfg[k]?'checked':''}></label>`).join('') + '<p><small>Нові тривалості діють з наступної фази.</small></p></div></div>';
 }
 let restore = null;
 async function open(v) {
